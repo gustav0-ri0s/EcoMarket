@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - EcoMarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf me-2"></i>EcoMarket
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2" href="#"
+                            onclick="alert('Funcionalidad de carrito en desarrollo')">
+                            <i class="fas fa-shopping-cart"></i> <span id="cart-count"
+                                class="badge bg-danger rounded-pill" style="display:none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="text-center mb-5" style="color: var(--primary-color);">Contáctanos</h1>
+
+        <div class="row">
+            <!-- Información de Contacto -->
+            <div class="col-md-5 mb-4">
+                <div class="bg-light p-4 rounded h-100">
+                    <h3 class="mb-4">Información</h3>
+                    <div class="mb-3">
+                        <i class="fas fa-map-marker-alt text-success me-2"></i>
+                        <strong>Dirección:</strong><br>
+                        Av. La Naturaleza 123, Miraflores, Lima
+                    </div>
+                    <div class="mb-3">
+                        <i class="fas fa-phone text-success me-2"></i>
+                        <strong>Teléfono:</strong><br>
+                        +51 999 999 999
+                    </div>
+                    <div class="mb-3">
+                        <i class="fas fa-envelope text-success me-2"></i>
+                        <strong>Email:</strong><br>
+                        info@ecomarket.pe
+                    </div>
+                    <div class="mb-3">
+                        <i class="fas fa-clock text-success me-2"></i>
+                        <strong>Horario:</strong><br>
+                        Lunes a Viernes: 9:00 AM - 6:00 PM
+                    </div>
+
+                    <!-- Mapa Simulado -->
+                    <div class="mt-4 bg-secondary rounded d-flex align-items-center justify-content-center text-white"
+                        style="height: 200px;">
+                        <p><i class="fas fa-map"></i> Mapa de Ubicación</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario -->
+            <div class="col-md-7">
+                <div class="contact-form-container">
+                    <form id="contact-form" novalidate>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Nombre Completo</label>
+                            <input type="text" class="form-control" id="name" placeholder="Tu nombre">
+                            <div class="invalid-feedback" id="name-error"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="email" placeholder="nombre@ejemplo.com">
+                            <div class="invalid-feedback" id="email-error"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Asunto</label>
+                            <input type="text" class="form-control" id="subject" placeholder="Motivo de tu mensaje">
+                            <div class="invalid-feedback" id="subject-error"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="message" rows="5"
+                                placeholder="Escribe tu mensaje aquí..."></textarea>
+                            <div class="invalid-feedback" id="message-error"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>EcoMarket</h5>
+                    <p>Tu tienda de confianza para productos orgánicos y saludables.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Contacto</h5>
+                    <p><i class="fas fa-envelope me-2"></i> info@ecomarket.pe</p>
+                    <p><i class="fas fa-phone me-2"></i> +51 999 999 999</p>
+                </div>
+            </div>
+            <div class="text-center mt-3 pt-3 border-top border-secondary">
+                <p>&copy; 2023 EcoMarket. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMarket - Productos Orgánicos Peruanos</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf me-2"></i>EcoMarket
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2" href="#" onclick="alert('Funcionalidad de carrito en desarrollo')">
+                            <i class="fas fa-shopping-cart"></i> <span id="cart-count" class="badge bg-danger rounded-pill" style="display:none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container">
+            <h1>Lo mejor de la naturaleza a tu mesa</h1>
+            <p>Productos orgánicos, saludables y sostenibles de productores peruanos.</p>
+            <a href="productos.html" class="btn btn-lg btn-success">Ver Productos</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Beneficios -->
+        <section class="benefits-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 benefit-item">
+                        <i class="fas fa-seedling benefit-icon"></i>
+                        <h3>100% Orgánico</h3>
+                        <p>Cultivados sin pesticidas ni químicos dañinos.</p>
+                    </div>
+                    <div class="col-md-4 benefit-item">
+                        <i class="fas fa-hand-holding-heart benefit-icon"></i>
+                        <h3>Comercio Justo</h3>
+                        <p>Apoyamos directamente a los agricultores locales.</p>
+                    </div>
+                    <div class="col-md-4 benefit-item">
+                        <i class="fas fa-truck benefit-icon"></i>
+                        <h3>Envíos a todo el Perú</h3>
+                        <p>Llevamos salud a la puerta de tu casa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productos Destacados -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5" style="color: var(--primary-color);">Productos Destacados</h2>
+                <div class="row" id="featured-products">
+                    <!-- Se llenará con JS -->
+                </div>
+                <div class="text-center mt-4">
+                    <a href="productos.html" class="btn btn-outline-success">Ver todo el catálogo</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>EcoMarket</h5>
+                    <p>Tu tienda de confianza para productos orgánicos y saludables.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Contacto</h5>
+                    <p><i class="fas fa-envelope me-2"></i> info@ecomarket.pe</p>
+                    <p><i class="fas fa-phone me-2"></i> +51 999 999 999</p>
+                </div>
+            </div>
+            <div class="text-center mt-3 pt-3 border-top border-secondary">
+                <p>&copy; 2023 EcoMarket. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Script específico para index.html para cargar destacados
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('featured-products');
+            // Mostrar los primeros 3 productos
+            const featured = products.slice(0, 3);
+            
+            featured.forEach(product => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4 mb-4';
+                col.innerHTML = `
+                    <div class="card product-card h-100">
+                        <img src="${product.image}" class="card-img-top" alt="${product.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="card-text text-muted">${product.category}</p>
+                            <p class="price">${formatCurrency(product.price)}</p>
+                            <a href="producto-detalle.html?id=${product.id}" class="btn btn-primary w-100">Ver Detalle</a>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        });
+    </script>
+</body>
+</html>

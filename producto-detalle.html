@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Producto - EcoMarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf me-2"></i>EcoMarket
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light ms-2" href="#"
+                            onclick="alert('Funcionalidad de carrito en desarrollo')">
+                            <i class="fas fa-shopping-cart"></i> <span id="cart-count"
+                                class="badge bg-danger rounded-pill" style="display:none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5" id="product-detail-container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="productos.html">Productos</a></li>
+                <li class="breadcrumb-item active" aria-current="page" id="product-name-breadcrumb">Detalle</li>
+            </ol>
+        </nav>
+
+        <div class="row mt-4">
+            <!-- Imagen del Producto -->
+            <div class="col-md-6 mb-4">
+                <div class="card border-0 shadow-sm">
+                    <img id="product-image" src="" class="card-img-top rounded" alt="Producto">
+                </div>
+            </div>
+
+            <!-- Detalles del Producto -->
+            <div class="col-md-6">
+                <span class="badge bg-success mb-2" id="product-category">Categoría</span>
+                <h1 class="mb-3" id="product-name">Nombre del Producto</h1>
+                <h2 class="text-success mb-4" id="product-price">S/ 0.00</h2>
+
+                <p class="lead mb-4" id="product-description">Descripción del producto...</p>
+
+                <div class="mb-4">
+                    <strong>Origen:</strong> <span id="product-origin">Lugar</span>
+                </div>
+
+                <div class="d-grid gap-2 d-md-block">
+                    <button id="add-to-cart-btn" class="btn btn-primary btn-lg px-5 me-md-2">
+                        <i class="fas fa-cart-plus me-2"></i>Agregar al Carrito
+                    </button>
+                    <a href="productos.html" class="btn btn-outline-secondary btn-lg">
+                        Seguir Comprando
+                    </a>
+                </div>
+
+                <div class="mt-5 p-3 bg-light rounded">
+                    <h5><i class="fas fa-shield-alt me-2 text-success"></i>Garantía EcoMarket</h5>
+                    <p class="mb-0 small">Todos nuestros productos cuentan con certificación orgánica y garantía de
+                        calidad.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>EcoMarket</h5>
+                    <p>Tu tienda de confianza para productos orgánicos y saludables.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Contacto</h5>
+                    <p><i class="fas fa-envelope me-2"></i> info@ecomarket.pe</p>
+                    <p><i class="fas fa-phone me-2"></i> +51 999 999 999</p>
+                </div>
+            </div>
+            <div class="text-center mt-3 pt-3 border-top border-secondary">
+                <p>&copy; 2023 EcoMarket. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+
+</html>
